@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Victor Ishmael — Visual Brand Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f0f;
+  --bg2:#181818;
+  --bg3:#222;
+  --surface:#1e1e1e;
+  --border:#2a2a2a;
+  --border2:#333;
+  --text:#f0ede6;
+  --text2:#a09d96;
+  --text3:#6a6762;
+  --accent:#e8e0d0;
+  --green:#3ecf6e;
+  --radius:14px;
+  --radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(15,15,15,0.8);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border2)}
+.nav-name{font-size:14px;font-weight:500;color:var(--text)}
+.nav-sub{font-size:11px;color:var(--text2)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.available-dot{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green);background:rgba(62,207,110,0.08);border:1px solid rgba(62,207,110,0.2);padding:5px 12px;border-radius:20px}
+.available-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.nav-clients{display:flex;align-items:center;gap:8px;text-decoration:none}
+.avatar-stack{display:flex}
+.avatar-stack img{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);object-fit:cover;margin-left:-8px}
+.avatar-stack img:first-child{margin-left:0}
+.client-count{font-size:12px;color:var(--text2)}
+.client-count strong{color:var(--text);font-weight:500}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(232,224,208,0.04) 0%,transparent 70%)}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);border:1px solid var(--border2);border-radius:20px;padding:5px 14px;margin-bottom:32px;letter-spacing:0.5px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(42px,7vw,88px);font-weight:400;line-height:1.05;color:var(--text);max-width:780px;margin-bottom:24px;letter-spacing:-1px}
+.hero h1 em{font-style:italic;color:var(--text2)}
+.hero-desc{font-size:16px;color:var(--text2);max-width:520px;line-height:1.7;margin-bottom:40px}
+.hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn-dark{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500;padding:13px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.btn-dark:hover{opacity:.85}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text2);font-size:14px;font-weight:400;padding:13px 24px;border-radius:var(--radius-sm);border:1px solid var(--border2);cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{border-color:var(--text2);color:var(--text)}
+.btn-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover}
+
+/* ─── PROJECTS ─── */
+.section{padding:80px 24px;max-width:1100px;margin:0 auto}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap}
+.section-header h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--text)}
+.link-arrow{font-size:14px;color:var(--text2);text-decoration:none;white-space:nowrap}
+.link-arrow:hover{color:var(--text)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.project-card{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--border);text-decoration:none;display:block;transition:transform .3s,border-color .3s}
+.project-card:hover{transform:translateY(-4px);border-color:var(--border2)}
+.project-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.project-info{padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
+.project-logo{height:22px;object-fit:contain}
+.project-name{font-size:16px;font-weight:500;color:var(--text)}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);padding:3px 10px;border-radius:20px}
+.project-view{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:4px}
+
+/* ─── TESTIMONIAL MARQUEE ─── */
+.marquee-section{padding:40px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.marquee-track{display:flex;gap:16px;animation:scroll 28s linear infinite;width:max-content}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.testimonial-chip{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:8px 16px 8px 8px;white-space:nowrap;flex-shrink:0}
+.chip-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.chip-text{font-size:13px;color:var(--text)}
+.chip-name{font-size:11px;color:var(--text3)}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.about-images{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-img{width:100%;border-radius:var(--radius);object-fit:cover}
+.about-img.tall{grid-row:span 2;aspect-ratio:3/4}
+.about-img.wide{aspect-ratio:4/3}
+.about-content{}
+.about-content h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,38px);font-weight:400;margin-bottom:20px;color:var(--text);line-height:1.2}
+.about-content p{font-size:15px;color:var(--text2);line-height:1.75;margin-bottom:16px}
+.about-content p strong{color:var(--text);font-weight:500}
+.about-sig{font-family:'DM Serif Display',serif;font-size:22px;font-style:italic;color:var(--text);margin:24px 0 8px}
+.experience{border-top:1px solid var(--border);margin-top:28px;padding-top:24px}
+.exp-item{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);gap:16px}
+.exp-company{font-size:14px;font-weight:500;color:var(--text)}
+.exp-role{font-size:12px;color:var(--text3);margin-top:2px}
+.exp-date{font-size:12px;color:var(--text3);white-space:nowrap}
+.social-links{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.social-link{font-size:13px;color:var(--text2);text-decoration:none;border:1px solid var(--border);padding:6px 14px;border-radius:var(--radius-sm);transition:all .2s}
+.social-link:hover{color:var(--text);border-color:var(--text2)}
+.email-copy{font-size:13px;color:var(--text2);cursor:pointer;border:1px solid var(--border);padding:6px 14px;border-radius:var(--radius-sm);background:transparent;font-family:'DM Sans',sans-serif;transition:all .2s}
+.email-copy:hover{color:var(--text);border-color:var(--text2)}
+
+/* ─── SERVICES ─── */
+.services-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.services-inner{max-width:1100px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.services-left h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,40px);font-weight:400;color:var(--text);margin-bottom:8px;line-height:1.2}
+.services-list{list-style:none;margin-top:24px}
+.services-list li{padding:13px 0;border-bottom:1px solid var(--border);font-size:16px;color:var(--text2);display:flex;align-items:center;justify-content:space-between;transition:color .2s}
+.services-list li:hover{color:var(--text)}
+.services-list li::after{content:'→';opacity:0.3}
+.services-right{}
+.featured-testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.ft-logo{height:24px;margin-bottom:20px;opacity:0.7}
+.ft-quote{font-size:15px;color:var(--text);line-height:1.7;margin-bottom:20px}
+.ft-quote strong{color:var(--text)}
+.ft-author{display:flex;align-items:center;gap:12px}
+.ft-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.ft-name{font-size:14px;font-weight:500;color:var(--text)}
+.ft-title{font-size:12px;color:var(--text3)}
+
+/* ─── TESTIMONIALS GRID ─── */
+.testimonials-grid{columns:3;gap:16px}
+.testimonial-card{break-inside:avoid;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.t-quote{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.t-quote strong{color:var(--text);font-weight:500}
+.t-author{display:flex;align-items:center;gap:10px}
+.t-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.t-name{font-size:13px;font-weight:500;color:var(--text)}
+.t-title{font-size:11px;color:var(--text3)}
+
+/* ─── PROCESS ─── */
+.process-section{background:var(--bg2);border-top:1px solid var(--border)}
+.process-inner{max-width:1100px;margin:0 auto;padding:80px 24px}
+.process-inner h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,40px);font-weight:400;color:var(--text);margin-bottom:48px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.process-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px}
+.process-step{font-size:11px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.process-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:12px}
+.process-desc{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* ─── FAQ ─── */
+.faq-section{max-width:780px;margin:0 auto;padding:80px 24px}
+.faq-section h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,40px);font-weight:400;color:var(--text);margin-bottom:40px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;background:transparent;border:none;padding:20px 0;font-size:15px;font-weight:500;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'DM Sans',sans-serif}
+.faq-icon{width:20px;height:20px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s;font-size:14px;color:var(--text2)}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{font-size:14px;color:var(--text2);line-height:1.7;padding-bottom:20px;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ─── CTA SECTION ─── */
+.cta-section{padding:80px 24px;text-align:center;max-width:700px;margin:0 auto}
+.cta-img-wrap{position:relative;width:72px;height:72px;margin:0 auto 28px}
+.cta-img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--border2)}
+.cta-section h3{font-family:'DM Serif Display',serif;font-size:clamp(26px,3.5vw,38px);font-weight:400;color:var(--text);margin-bottom:12px;line-height:1.2}
+.cta-section p{font-size:15px;color:var(--text2);margin-bottom:32px;line-height:1.7}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:40px 24px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-left a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.footer-copy{font-size:12px;color:var(--text3);margin-top:6px}
+.footer-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-location{font-size:13px;color:var(--text3)}
+.footer-time{font-size:13px;color:var(--text2)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr}
+  .about-images{order:-1}
+  .services-inner{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{columns:2}
+}
+@media(max-width:640px){
+  .nav-clients{display:none}
+  .process-grid{grid-template-columns:1fr}
+  .testimonials-grid{columns:1}
+  .hero-cta{flex-direction:column;width:100%}
+  .btn-dark,.btn-ghost{width:100%;justify-content:center}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://framerusercontent.com/images/qsEfuXycDVOgfFaRKMRFhcWi728.jpg?scale-down-to=512" alt="Victor" class="nav-avatar"/>
+    <div>
+      <div class="nav-name">Victor Ishmael</div>
+      <div class="nav-sub">Visual Brand Designer</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="#testimonials" class="nav-clients">
+      <div class="avatar-stack">
+        <img src="https://framerusercontent.com/images/ARmQOa71EvidN3oYWq9jWzn9OE.jpg" alt=""/>
+        <img src="https://framerusercontent.com/images/W7oQ4BScxWhGC5oVOzKGxVGAD4.jpg" alt=""/>
+        <img src="https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg" alt=""/>
+        <img src="https://framerusercontent.com/images/wFJgmAuVHn37SCJR5MDBtfbFdY.jpg" alt=""/>
+      </div>
+      <span class="client-count"><strong>99+</strong> Happy clients</span>
+    </a>
+    <div class="available-dot">Available</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag">Portfolio — Visual Brand Designer</div>
+  <h1>A Unique Designer<br/><em>that delivers results.</em></h1>
+  <p class="hero-desc">Welcome to my Portfolio, where strategic design meets business growth. I'm Ishmael Kpobari Victor, a seasoned graphics designer dedicated to crafting bold, standout brands that drive real results.</p>
+  <div class="hero-cta">
+    <a href="mailto:victorishmael22@gmail.com" class="btn-dark">
+      <img src="https://framerusercontent.com/images/qsEfuXycDVOgfFaRKMRFhcWi728.jpg?scale-down-to=512" class="btn-avatar" alt=""/>
+      Send a DM
+    </a>
+    <a href="mailto:victorishmael22@gmail.com" class="btn-ghost">Book a call with me</a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div class="section" id="portfolio">
+  <div class="section-header">
+    <h2>Selected work.</h2>
+    <a href="#portfolio" class="link-arrow">View All My Projects →</a>
+  </div>
+  <div class="projects-grid">
+    <a href="#" class="project-card">
+      <img src="https://framerusercontent.com/images/cb7HI9xMQ6XNly3X1U1nSfLlVfY.jpg" alt="Techrity" class="project-img"/>
+      <div class="project-info">
+        <div>
+          <img src="https://framerusercontent.com/images/4aWqECSuOdUnz8a0nZhXcB05Og.png" alt="Techrity Logo" class="project-logo"/>
+          <div class="project-tags">
+            <span class="tag">Brand Design</span>
+            <span class="tag">Visual Design</span>
+            <span class="tag">UI / UX</span>
+          </div>
+        </div>
+        <span class="project-view">View Project ↗</span>
+      </div>
+    </a>
+    <a href="#" class="project-card">
+      <img src="https://framerusercontent.com/images/t724yrliUXz6L1gEzejyjWuyoPI.jpg" alt="Orbital" class="project-img"/>
+      <div class="project-info">
+        <div>
+          <div class="project-name">Orbital</div>
+          <div class="project-tags">
+            <span class="tag">Video Editing</span>
+            <span class="tag">Visual Design</span>
+            <span class="tag">Framer Dev</span>
+          </div>
+        </div>
+        <span class="project-view">View Project ↗</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- TESTIMONIAL MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/oigpTPfMdbipYgEXtEHYpiToeqY.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Everyone likes your design. They keep saying it's beautiful</div><div class="chip-name">Esther Edwards · Founder A Spray of Love Movement</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/wFJgmAuVHn37SCJR5MDBtfbFdY.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Brought our vision to life in ways we hadn't even imagined.</div><div class="chip-name">Thomas Weber · Co-founder of Zazzle</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Redesign led to a 40% increase in sales. Outstanding!</div><div class="chip-name">David Kim · CEO of Quantum</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/9GxBhKhBKO9rBguUErEAr1S5msg.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Conversion rate improved significantly thanks to Victor's expertise.</div><div class="chip-name">Ben Harper · CTO of Nexus</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/ARmQOa71EvidN3oYWq9jWzn9OE.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Attention to detail made our product stand out in a crowded market.</div><div class="chip-name">Jake Mallard · Marketing at Infinity</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/sYdCzcx1vC7wzdKr0v1RmHGVLfM.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Boosted lead generation by 50%. Truly understands conversion.</div><div class="chip-name">Daniel Anderson · Director of Marketing at LeadPro</div></div>
+    </div>
+    <!-- Duplicate for seamless loop -->
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/oigpTPfMdbipYgEXtEHYpiToeqY.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Everyone likes your design. They keep saying it's beautiful</div><div class="chip-name">Esther Edwards · Founder A Spray of Love Movement</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/wFJgmAuVHn37SCJR5MDBtfbFdY.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Brought our vision to life in ways we hadn't even imagined.</div><div class="chip-name">Thomas Weber · Co-founder of Zazzle</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Redesign led to a 40% increase in sales. Outstanding!</div><div class="chip-name">David Kim · CEO of Quantum</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/9GxBhKhBKO9rBguUErEAr1S5msg.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Conversion rate improved significantly thanks to Victor's expertise.</div><div class="chip-name">Ben Harper · CTO of Nexus</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/ARmQOa71EvidN3oYWq9jWzn9OE.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Attention to detail made our product stand out in a crowded market.</div><div class="chip-name">Jake Mallard · Marketing at Infinity</div></div>
+    </div>
+    <div class="testimonial-chip">
+      <img src="https://framerusercontent.com/images/sYdCzcx1vC7wzdKr0v1RmHGVLfM.jpg" class="chip-avatar" alt=""/>
+      <div><div class="chip-text">Boosted lead generation by 50%. Truly understands conversion.</div><div class="chip-name">Daniel Anderson · Director of Marketing at LeadPro</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="about-grid">
+    <div class="about-images">
+      <img src="https://framerusercontent.com/images/flA622NTgr6lm4eYeKYi4xiomYM.jpg?scale-down-to=1024" class="about-img tall" alt="Design work"/>
+      <img src="https://framerusercontent.com/images/4DEttK4L3bXq1PvqPCrIjEpzmc.jpg?scale-down-to=1024" class="about-img wide" alt="Design work"/>
+      <img src="https://framerusercontent.com/images/DQTdE03hETnEusQtTStUy9YUsL8.jpg?scale-down-to=1024" class="about-img wide" alt="Design work"/>
+    </div>
+    <div class="about-content">
+      <h2>Designing experiences<br/>that solve real problems.</h2>
+      <p>I love turning ideas into reality through design. What started as a passion evolved into a career when I realized how great design can <strong>elevate brands, improve user experiences, and drive business success</strong>.</p>
+      <p>With a background in <strong>brand identity, web design, project management, and event branding</strong>, I focus on creating <strong>strategic and visually compelling designs</strong> that don't just look good but serve a clear purpose.</p>
+      <p>I pay close attention to the small details because I believe that's what makes good design <strong>truly great</strong>. Let's create something amazing together!</p>
+      <div class="about-sig">Victor Kpobari Ishmael</div>
+      <div class="experience">
+        <div class="exp-item">
+          <div><div class="exp-company">Unique Designs NG</div><div class="exp-role">Creative Director</div></div>
+          <div class="exp-date">2020 – 2025</div>
+        </div>
+        <div class="exp-item">
+          <div><div class="exp-company">Techrity</div><div class="exp-role">Design Lead</div></div>
+          <div class="exp-date">2024 – Present</div>
+        </div>
+        <div class="exp-item">
+          <div><div class="exp-company">Make in Nigeria</div><div class="exp-role">Event Brand Designer</div></div>
+          <div class="exp-date">2023 – 2024</div>
+        </div>
+      </div>
+      <div class="social-links">
+        <button class="email-copy" onclick="copyEmail(this)">victorishmael22@gmail.com</button>
+        <a href="https://pin.it/5w2GkvbRv" target="_blank" class="social-link">Pinterest</a>
+        <a href="https://www.linkedin.com/in/victor-ishmael-4a657b21a" target="_blank" class="social-link">LinkedIn</a>
+        <a href="https://twitter.com/victorishmael04" target="_blank" class="social-link">X / Twitter</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="services-section" id="services">
+  <div class="services-inner">
+    <div class="services-left">
+      <h2>Services I can help<br/>you with.</h2>
+      <ul class="services-list">
+        <li>Brand Design</li>
+        <li>Video Editing</li>
+        <li>Visual Design</li>
+        <li>Motion Graphics</li>
+        <li>Framer Development</li>
+        <li>UI / UX Consultation</li>
+        <li>Presentation</li>
+        <li>Pitch Deck</li>
+        <li>Social Media Graphics</li>
+      </ul>
+    </div>
+    <div class="services-right">
+      <div class="featured-testimonial">
+        <img src="https://framerusercontent.com/images/4aWqECSuOdUnz8a0nZhXcB05Og.png" class="ft-logo" alt="Techrity"/>
+        <p class="ft-quote">"Working with Victor felt like having a seasoned design partner <strong>who truly understood our vision for Zazzle</strong> and brought it to life in ways we hadn't even imagined."</p>
+        <div class="ft-author">
+          <img src="https://framerusercontent.com/images/wFJgmAuVHn37SCJR5MDBtfbFdY.jpg" class="ft-avatar" alt="Thomas"/>
+          <div><div class="ft-name">Thomas Weber</div><div class="ft-title">Co-founder of Zazzle</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section" id="testimonials">
+  <div class="section-header">
+    <h2>What clients say.</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="t-quote">"Working with Victor felt like having a seasoned design partner <strong>who truly understood our vision for Zazzle</strong> and brought it to life in ways we hadn't even imagined."</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/wFJgmAuVHn37SCJR5MDBtfbFdY.jpg" class="t-avatar" alt=""/><div><div class="t-name">Thomas Weber</div><div class="t-title">Co-founder of Zazzle</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Our website <strong>conversion rate improved significantly</strong> thanks to Victor's expertise."</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/9GxBhKhBKO9rBguUErEAr1S5msg.jpg" class="t-avatar" alt=""/><div><div class="t-name">Ben Harper</div><div class="t-title">CTO of Nexus</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Victor's design approach brought clarity to our complex data visualizations. Our users are thrilled!"</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/Ua8czSsCWvNqdtO61P3LQNscwQo.jpg" class="t-avatar" alt=""/><div><div class="t-name">Michael Wong</div><div class="t-title">Data Scientist at DataSphere</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Victor's redesign of our e-commerce site <strong>led to a 40% increase in sales</strong>. Outstanding!"</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg" class="t-avatar" alt=""/><div><div class="t-name">David Kim</div><div class="t-title">CEO of Quantum</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"The new UI design <strong>cut our customer support tickets in half.</strong> It's been a game-changer for us."</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/3IIKOQ9VkCZyf0KlL2N5yBg1cQ.jpg" class="t-avatar" alt=""/><div><div class="t-name">Olivia Martinez</div><div class="t-title">Customer Manager at SupportEase</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"The rebranding exceeded our expectations. <strong>It's given us a competitive edge in our industry.</strong>"</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/lAY61a3VYJBYnJJvnRiHal534g.jpg" class="t-avatar" alt=""/><div><div class="t-name">Natalie Rivera</div><div class="t-title">Brand Manager at UnityBrands</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Victor's attention to detail made our product stand out in a crowded market."</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/ARmQOa71EvidN3oYWq9jWzn9OE.jpg" class="t-avatar" alt=""/><div><div class="t-name">Jake Mallard</div><div class="t-title">Marketing at Infinity</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Everyone likes your design. They keep saying it's beautiful"</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/oigpTPfMdbipYgEXtEHYpiToeqY.jpg" class="t-avatar" alt=""/><div><div class="t-name">Esther Edwards</div><div class="t-title">Founder, A Spray of Love Movement</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <p class="t-quote">"Our new website design has <strong>boosted lead generation by 50%</strong>. Victor truly understands conversion optimization."</p>
+      <div class="t-author"><img src="https://framerusercontent.com/images/sYdCzcx1vC7wzdKr0v1RmHGVLfM.jpg" class="t-avatar" alt=""/><div><div class="t-name">Daniel Anderson</div><div class="t-title">Director of Marketing at LeadPro</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="process-section" id="process">
+  <div class="process-inner">
+    <h2>How it works.</h2>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-step">Step 1</div>
+        <div class="process-title">Consult</div>
+        <p class="process-desc">We talk about your project and what you want. I listen to understand your needs.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">Step 2</div>
+        <div class="process-title">Review</div>
+        <p class="process-desc">I look at what we learned and plan how to make your project great.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">Step 3</div>
+        <div class="process-title">Iterate</div>
+        <p class="process-desc">I create designs, show you, and make changes until you're happy.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-step">Step 4</div>
+        <div class="process-title">Hand-off</div>
+        <p class="process-desc">I give you the finished design with everything you need to use it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section" id="faq">
+  <h2>Your questions answered.</h2>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How long does a typical project take to complete?<span class="faq-icon">+</span></button>
+    <div class="faq-a">Project timelines vary based on complexity. A simple project might take 2–3 weeks, while more comprehensive designs can take 1–2 months. I will provide a specific estimate after our initial consultation.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can you work with my existing brand and designs?<span class="faq-icon">+</span></button>
+    <div class="faq-a">Absolutely! I'm experienced in working with established brands. I will ensure all new designs align perfectly with your existing brand identity and style.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What makes your design process unique?<span class="faq-icon">+</span></button>
+    <div class="faq-a">My process stands out due to our collaborative approach. I involve you at every stage, ensuring the final product truly reflects your vision while benefiting from my expertise.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Do you offer ongoing support after the project is completed?<span class="faq-icon">+</span></button>
+    <div class="faq-a">Yes, I provide post-project support. This includes minor adjustments and answering questions about your new designs for up to 30 days after delivery. If there's a need for longer support, we can discuss a retainer.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How do you handle confidentiality and intellectual property rights?<span class="faq-icon">+</span></button>
+    <div class="faq-a">I take confidentiality seriously. All client information and project details are kept strictly confidential. Upon project completion, you'll own full intellectual property rights to the final designs.</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-img-wrap">
+    <img src="https://framerusercontent.com/images/qsEfuXycDVOgfFaRKMRFhcWi728.jpg?scale-down-to=512" class="cta-img" alt="Victor"/>
+  </div>
+  <h3>Still not sure? Let's chat!</h3>
+  <p>Learn more about how I work and how I can help you and your business take the next step.</p>
+  <a href="mailto:victorishmael22@gmail.com" class="btn-dark">Send a DM</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <a href="#">
+      <img src="https://framerusercontent.com/images/qsEfuXycDVOgfFaRKMRFhcWi728.jpg?scale-down-to=512" class="nav-avatar" alt="Victor"/>
+      <div>
+        <div class="nav-name">Victor Ishmael</div>
+        <div class="nav-sub">Visual Brand Designer</div>
+      </div>
+    </a>
+    <div class="footer-copy">© 2025 Victor Ishmael. All Rights Reserved.</div>
+  </div>
+  <div class="footer-right">
+    <span class="footer-location">Lagos, Nigeria</span>
+    <span class="footer-time" id="lagosClock">—</span>
+    <button class="email-copy" onclick="copyEmail(this)">victorishmael22@gmail.com</button>
+    <a href="https://pin.it/5w2GkvbRv" target="_blank" class="social-link">Pinterest</a>
+    <a href="https://www.linkedin.com/in/victor-ishmael-4a657b21a" target="_blank" class="social-link">LinkedIn</a>
+    <a href="https://twitter.com/victorishmael04" target="_blank" class="social-link">X / Twitter</a>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+function copyEmail(btn){
+  navigator.clipboard.writeText('victorishmael22@gmail.com');
+  const orig=btn.textContent;
+  btn.textContent='Email Copied!';
+  setTimeout(()=>btn.textContent=orig,2000);
+}
+
+function updateClock(){
+  const now=new Date();
+  const options={timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',hour12:true};
+  document.getElementById('lagosClock').textContent=now.toLocaleTimeString('en-US',options);
+}
+updateClock();
+setInterval(updateClock,10000);
+</script>
+</body>
+</html>
